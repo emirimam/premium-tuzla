@@ -178,7 +178,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // ---------- Availability calendar ----------
 // Booked nights come from /api/availability (Booking.com + Airbnb iCal feeds).
 (() => {
-  const PHONE = '387671024813';
+  const PHONE = '38761720335';
   const root = document.getElementById('availability');
   if (!root) return;
   const $ = (id) => document.getElementById(id);
