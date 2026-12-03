@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://premium-tuzla.vercel.app/sitemap.xml

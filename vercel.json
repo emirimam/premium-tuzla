@@ -3,6 +3,28 @@
   "outputDirectory": "dist",
   "framework": null,
   "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "premium-tuzla.vercel.app" }],
+      "destination": "https://premium.apartlino.com/:path*",
+      "permanent": true
+    },
+    { "source": "/bs", "destination": "/", "permanent": true },
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "lang", "value": "en" }],
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "lang", "value": "de" }],
+      "destination": "/de",
+      "permanent": false
+    }
+  ],
   "headers": [
     { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
