@@ -23,7 +23,9 @@ export function faqItems(t) {
   });
   out.push({
     q: t.faq.location.q,
-    a: fill(t.faq.location.a, { hood: site.neighbourhood }),
+    a: site.streetAddress && t.faq.location.aStreet
+      ? fill(t.faq.location.aStreet, { street: site.streetAddress, hood: site.neighbourhood })
+      : fill(t.faq.location.a, { hood: site.neighbourhood }),
   });
   if (site.checkIn && site.checkOut) {
     out.push({
@@ -136,7 +138,7 @@ export function renderPage(lang, t) {
     ['🌊', site.walk?.lakes > 0 ? fill(t.loc.lakesWalk, { min: site.walk.lakes }) : t.loc.lakes],
     ['🏛️', site.walk?.center > 0 ? fill(t.loc.centerWalk, { min: site.walk.center }) : t.loc.center],
     ['🍽️', t.loc.food],
-    ['✈️', site.airportKm > 0 ? fill(t.loc.airportKm, { km: site.airportKm }) : t.loc.airport],
+    ['✈️', site.airportKm > 0 ? fill(t.loc.airportKm, { km: site.airportKm, min: site.airportMin }) : t.loc.airport],
   ]
     .map(([icon, text]) => `          <li><span>${icon}</span><span>${esc(text)}</span></li>`)
     .join('\n');

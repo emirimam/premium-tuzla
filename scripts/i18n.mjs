@@ -78,7 +78,7 @@ export const dict = {
       lakes: 'Panonska jezera', lakesWalk: 'Panonska jezera — {min} min hoda',
       center: 'Stari grad i centar', centerWalk: 'Trg slobode i stari grad — {min} min hoda',
       food: 'Restorani, kafići i trgovine',
-      airport: 'Međunarodni aerodrom Tuzla', airportKm: 'Međunarodni aerodrom Tuzla — {km} km',
+      airport: 'Međunarodni aerodrom Tuzla', airportKm: 'Međunarodni aerodrom Tuzla — {km} km ({min} min autom)',
       directions: 'Otvori u Google Maps',
       addressTitle: 'Adresa',
       mapTitle: 'Karta lokacije apartmana u Tuzli',
@@ -107,6 +107,7 @@ export const dict = {
       location: {
         q: 'Gdje se apartman nalazi?',
         a: 'U samom centru Tuzle, u naselju {hood} — sve glavne gradske znamenitosti, restorani i trgovine su u krugu kratke šetnje.',
+        aStreet: 'Na adresi {street}, u samom centru Tuzle (naselje {hood}). Trg slobode je 2 minute hoda, Panonska jezera oko 5 minuta, a restorani i trgovine su odmah tu.',
       },
       checkin: {
         q: 'Kada su prijava i odjava?',
@@ -114,7 +115,7 @@ export const dict = {
       },
       parking: {
         q: 'Ima li parkinga?',
-        a: 'Da, parking je dostupan — detalje i uputstva šaljemo prije dolaska.',
+        a: 'Da, javni parking je u neposrednoj blizini apartmana.',
       },
       lakes: {
         q: 'Koliko je daleko do Panonskih jezera?',
@@ -217,7 +218,7 @@ export const dict = {
       lakes: 'Pannonian Lakes', lakesWalk: 'Pannonian Lakes — {min} min walk',
       center: 'Old town & city center', centerWalk: 'Freedom Square & old town — {min} min walk',
       food: 'Restaurants, cafés & shops',
-      airport: 'Tuzla International Airport', airportKm: 'Tuzla International Airport — {km} km',
+      airport: 'Tuzla International Airport', airportKm: 'Tuzla International Airport — {km} km ({min} min by car)',
       directions: 'Open in Google Maps',
       addressTitle: 'Address',
       mapTitle: 'Map showing the apartment location in Tuzla',
@@ -246,6 +247,7 @@ export const dict = {
       location: {
         q: 'Where exactly is the apartment?',
         a: 'Right in the center of Tuzla, in the {hood} neighbourhood — the main sights, restaurants and shops are all a short walk away.',
+        aStreet: 'At {street}, right in the center of Tuzla ({hood} neighbourhood). Freedom Square is a 2-minute walk, the Pannonian Lakes about 5 minutes, with restaurants and shops all around.',
       },
       checkin: {
         q: 'What are the check-in and check-out times?',
@@ -253,7 +255,7 @@ export const dict = {
       },
       parking: {
         q: 'Is parking available?',
-        a: 'Yes, parking is available — we send the details and directions before your arrival.',
+        a: 'Yes, there is public parking right next to the apartment.',
       },
       lakes: {
         q: 'How far are the Pannonian Lakes?',
@@ -356,7 +358,7 @@ export const dict = {
       lakes: 'Pannonische Seen', lakesWalk: 'Pannonische Seen — {min} Min. zu Fuß',
       center: 'Altstadt & Stadtzentrum', centerWalk: 'Platz der Freiheit & Altstadt — {min} Min. zu Fuß',
       food: 'Restaurants, Cafés & Geschäfte',
-      airport: 'Internationaler Flughafen Tuzla', airportKm: 'Internationaler Flughafen Tuzla — {km} km',
+      airport: 'Internationaler Flughafen Tuzla', airportKm: 'Internationaler Flughafen Tuzla — {km} km ({min} Min. mit dem Auto)',
       directions: 'In Google Maps öffnen',
       addressTitle: 'Adresse',
       mapTitle: 'Karte mit der Lage der Ferienwohnung in Tuzla',
@@ -385,6 +387,7 @@ export const dict = {
       location: {
         q: 'Wo genau liegt die Wohnung?',
         a: 'Direkt im Zentrum von Tuzla, im Viertel {hood} — die wichtigsten Sehenswürdigkeiten, Restaurants und Geschäfte sind zu Fuß erreichbar.',
+        aStreet: 'In der {street}, direkt im Zentrum von Tuzla (Viertel {hood}). Zum Platz der Freiheit sind es 2 Minuten zu Fuß, zu den Pannonischen Seen etwa 5 Minuten; Restaurants und Geschäfte liegen gleich um die Ecke.',
       },
       checkin: {
         q: 'Wann sind An- und Abreise möglich?',
@@ -392,7 +395,7 @@ export const dict = {
       },
       parking: {
         q: 'Gibt es Parkplätze?',
-        a: 'Ja, ein Parkplatz ist vorhanden — die Details schicken wir vor der Anreise.',
+        a: 'Ja, ein öffentlicher Parkplatz befindet sich in unmittelbarer Nähe der Wohnung.',
       },
       lakes: {
         q: 'Wie weit sind die Pannonischen Seen?',

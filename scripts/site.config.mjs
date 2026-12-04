@@ -37,7 +37,7 @@ export const site = {
   // streetAddress goes into the visible address block and into JSON-LD.
   // Google Business Profile and the website must show the exact same address,
   // so put in the same wording you use there.
-  streetAddress: '', // TODO e.g. 'Ulica i broj'
+  streetAddress: 'Hendek 38',
   neighbourhood: 'Skver',
   city: 'Tuzla',
   postalCode: '75000',
@@ -47,21 +47,22 @@ export const site = {
 
   // Walking times in whole minutes. Each one that is 0 is left out.
   walk: {
-    lakes: 0,   // TODO Panonska jezera
-    center: 0,  // TODO Trg slobode / stari grad
+    lakes: 5,   // Panonska jezera
+    center: 2,  // Trg slobode / stari grad
   },
-  airportKm: 0, // TODO km to Tuzla International Airport
+  airportKm: 14, // Tuzla International Airport
+  airportMin: 22, // minutes by car
 
   // --- The apartment --------------------------------------------------------
   priceFromEur: 49,
-  priceToEur: 0,       // TODO highest season price, for JSON-LD priceRange
+  priceToEur: 61,      // highest season price (120 KM), for JSON-LD priceRange
   maxGuests: 6,
   bedrooms: 2,
   // Payment as advertised to guests. Empty string leaves the FAQ entry out.
   payment: { cash: true, card: false, currencies: 'EUR / KM' },
-  checkIn: '',   // TODO e.g. '14:00'
-  checkOut: '',  // TODO e.g. '10:00'
-  parking: '',   // TODO 'free' | 'street' | 'garage' | '' to leave out
+  checkIn: '14:00',
+  checkOut: '11:00',
+  parking: 'public', // public parking nearby; '' leaves the FAQ entry out
 
   // --- Analytics ------------------------------------------------------------
   // Vercel Web Analytics. The script only answers once Web Analytics is
