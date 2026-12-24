@@ -6,6 +6,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "premium-tuzla.vercel.app" }],
+      "destination": "https://premium.apartlino.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "premium-tuzla.vercel.app" }],
       "destination": "https://premium.apartlino.com/:path*",

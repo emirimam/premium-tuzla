@@ -14,9 +14,9 @@ export const dict = {
   bs: {
     htmlLang: 'bs',
     meta: {
-      title: 'Apartman u centru Tuzle · Premium Tuzla Apartment',
+      title: 'Apartman Tuzla centar, stan na dan · Premium Tuzla',
       description:
-        'Moderan dvosoban apartman u samom centru Tuzle, nekoliko minuta od Panonskih jezera. Već od 49 € po noći, direktna rezervacija na WhatsApp bez provizije.',
+        'Apartman u centru Tuzle za do 6 osoba, 5 minuta hoda od Panonskih jezera. Stan na dan od 49 € po noći, direktna rezervacija bez provizije.',
       ogTitle: 'Premium Tuzla Apartment · apartman u centru Tuzle',
       ogDescription: 'Svijetao dvosoban apartman u centru Tuzle. Već od 49 € po noći, bez provizije.',
     },
@@ -33,7 +33,7 @@ export const dict = {
       ctaWhatsapp: 'Rezerviši na WhatsApp',
       ctaExplore: 'Pogledaj apartman',
     },
-    price: { from: 'već od', per: '/ noć', note: 'Najbolja cijena u centru · ograničeni termini' },
+    price: { from: 'već od', per: '/ noć', note: '{from}–{to} € zavisno od sezone' },
     facts: {
       bedrooms: 'spavaće sobe', beds: 'queen i bračni krevet', sofaTitle: 'Kauč na razvlačenje',
       sofa: 'u dnevnom boravku', centerTitle: 'Centar', center: 'sve na dohvat ruke',
@@ -41,7 +41,7 @@ export const dict = {
     about: {
       eyebrow: 'Dobrodošli',
       title: 'Udobnost, privatnost i opuštena atmosfera.',
-      p1: 'Bilo da u Tuzlu dolazite poslovno, na kratki odmor ili da istražite grad i poznata Panonska jezera, naš apartman nudi sve što vam treba za ugodan i praktičan boravak.',
+      p1: 'Tražite apartman ili stan na dan u centru Tuzle? Bilo da u Tuzlu dolazite poslovno, na kratki odmor ili da istražite grad i poznata Panonska jezera, naš apartman nudi sve što vam treba za ugodan i praktičan boravak.',
       p2: 'Apartman je potpuno opremljen i pažljivo pripremljen — čist, moderan prostor s pouzdanim Wi-Fi-jem i svim osnovnim stvarima. Idealan za turiste, poslovne putnike i sve koji traže mirno mjesto blizu restorana, trgovina i znamenitosti.',
       sign: 'Radujemo se vašem dolasku.',
     },
@@ -94,11 +94,15 @@ export const dict = {
       eyebrow: 'Česta pitanja', title: 'Dobro je znati prije dolaska.',
       booking: {
         q: 'Kako rezervisati apartman bez provizije?',
-        a: 'Pošaljite nam datume na WhatsApp na {phone} ili iskoristite kalendar na ovoj stranici. Direktna rezervacija je najjeftinija jer nema provizije platforme. Ako vam je draže plaćanje karticom i recenzije, apartman je dostupan i na Airbnbu i Booking.comu.',
+        a: 'Pošaljite nam datume na WhatsApp na {phone} ili iskoristite kalendar na ovoj stranici. Direktna rezervacija je najjeftinija jer nema provizije platforme. Ako vam je draža rezervacija preko platforme, apartman je dostupan i na Airbnbu i Booking.comu, gdje možete pročitati recenzije gostiju.',
       },
       guests: {
         q: 'Koliko gostiju prima apartman?',
         a: 'Apartman prima do {guests} gostiju: queen krevet 160×200 cm u jednoj spavaćoj sobi, bračni krevet 140×200 cm u drugoj i ugaona garnitura na razvlačenje u dnevnom boravku.',
+      },
+      price: {
+        q: 'Koliko košta noćenje?',
+        a: 'Od {from} do {to} € po noći za cijeli apartman, zavisno od sezone. Najviša sezonska cijena je {kmTo} KM.',
       },
       payment: {
         q: 'Kako se plaća boravak?',
@@ -128,7 +132,7 @@ export const dict = {
       direct: 'Direktno · najbolja cijena', platform: 'Platforma', instant: 'Recenzije i sigurno plaćanje',
       form: 'Radije putem forme?', formLink: 'Pošaljite upit za rezervaciju →',
     },
-    footer: { text: 'Moderan apartman u centru Tuzle.' },
+    footer: { text: 'Moderan apartman u centru Tuzle.', alsoAs: 'Na Booking.comu i Airbnbu: Premium Skver Tuzla - City Center' },
     alt: {
       hero: 'Dnevni boravak i kuhinja apartmana Premium Tuzla u centru Tuzle',
       living3: 'Dnevni boravak s izlazom na balkon',
@@ -173,7 +177,7 @@ export const dict = {
       ctaWhatsapp: 'Book on WhatsApp',
       ctaExplore: 'Explore the apartment',
     },
-    price: { from: 'from', per: '/ night', note: 'Best price in the center · limited dates' },
+    price: { from: 'from', per: '/ night', note: '{from}–{to} € depending on the season' },
     facts: {
       bedrooms: 'bedrooms', beds: 'queen & double bed', sofaTitle: 'Sofa bed',
       sofa: 'in the living room', centerTitle: 'Center', center: 'walk to everything',
@@ -234,11 +238,15 @@ export const dict = {
       eyebrow: 'FAQ', title: 'Good to know before you arrive.',
       booking: {
         q: 'How do I book without booking fees?',
-        a: 'Send us your dates on WhatsApp at {phone}, or use the calendar on this page. Booking direct is the cheapest option because there is no platform commission. If you prefer card payment and reviews, the apartment is also listed on Airbnb and Booking.com.',
+        a: 'Send us your dates on WhatsApp at {phone}, or use the calendar on this page. Booking direct is the cheapest option because there is no platform commission. If you prefer to book through a platform, the apartment is also listed on Airbnb and Booking.com, where you can read guest reviews.',
       },
       guests: {
         q: 'How many guests does the apartment sleep?',
         a: 'Up to {guests} guests: a 160×200 cm queen bed in one bedroom, a 140×200 cm double bed in the other, and a corner sofa bed in the living room.',
+      },
+      price: {
+        q: 'How much is a night?',
+        a: 'From {from} to {to} € per night for the whole apartment, depending on the season. The highest season price is {kmTo} KM.',
       },
       payment: {
         q: 'How do I pay for the stay?',
@@ -268,7 +276,7 @@ export const dict = {
       direct: 'Direct · best price', platform: 'Platform', instant: 'Reviews & secure payment',
       form: 'Prefer a form?', formLink: 'Send a booking request →',
     },
-    footer: { text: 'Modern apartment in Tuzla city center.' },
+    footer: { text: 'Modern apartment in Tuzla city center.', alsoAs: 'On Booking.com and Airbnb: Premium Skver Tuzla - City Center' },
     alt: {
       hero: 'Living room and kitchen of Premium Tuzla Apartment in Tuzla city center',
       living3: 'Living room with balcony access',
@@ -313,7 +321,7 @@ export const dict = {
       ctaWhatsapp: 'Über WhatsApp buchen',
       ctaExplore: 'Wohnung ansehen',
     },
-    price: { from: 'ab', per: '/ Nacht', note: 'Bester Preis im Zentrum · begrenzte Termine' },
+    price: { from: 'ab', per: '/ Nacht', note: '{from}–{to} € je nach Saison' },
     facts: {
       bedrooms: 'Schlafzimmer', beds: 'Queen- & Doppelbett', sofaTitle: 'Schlafsofa',
       sofa: 'im Wohnzimmer', centerTitle: 'Zentrum', center: 'alles zu Fuß erreichbar',
@@ -374,11 +382,15 @@ export const dict = {
       eyebrow: 'Häufige Fragen', title: 'Gut zu wissen vor der Anreise.',
       booking: {
         q: 'Wie buche ich ohne Buchungsgebühren?',
-        a: 'Schicken Sie uns Ihre Daten per WhatsApp an {phone} oder nutzen Sie den Kalender auf dieser Seite. Direkt zu buchen ist am günstigsten, da keine Plattformprovision anfällt. Wenn Sie Kartenzahlung und Bewertungen bevorzugen, finden Sie die Wohnung auch auf Airbnb und Booking.com.',
+        a: 'Schicken Sie uns Ihre Daten per WhatsApp an {phone} oder nutzen Sie den Kalender auf dieser Seite. Direkt zu buchen ist am günstigsten, da keine Plattformprovision anfällt. Wenn Sie lieber über eine Plattform buchen, finden Sie die Wohnung auch auf Airbnb und Booking.com, wo Sie Gästebewertungen lesen können.',
       },
       guests: {
         q: 'Für wie viele Gäste ist die Wohnung geeignet?',
         a: 'Für bis zu {guests} Gäste: ein Queen-Size-Bett (160×200 cm) im einen Schlafzimmer, ein Doppelbett (140×200 cm) im anderen und ein Ecksofa mit Schlaffunktion im Wohnzimmer.',
+      },
+      price: {
+        q: 'Was kostet eine Nacht?',
+        a: '{from} bis {to} € pro Nacht für die ganze Wohnung, je nach Saison. Der höchste Saisonpreis beträgt {kmTo} KM.',
       },
       payment: {
         q: 'Wie wird bezahlt?',
@@ -408,7 +420,7 @@ export const dict = {
       direct: 'Direkt · bester Preis', platform: 'Plattform', instant: 'Bewertungen & sichere Zahlung',
       form: 'Lieber per Formular?', formLink: 'Buchungsanfrage senden →',
     },
-    footer: { text: 'Moderne Ferienwohnung im Zentrum von Tuzla.' },
+    footer: { text: 'Moderne Ferienwohnung im Zentrum von Tuzla.', alsoAs: 'Auf Booking.com und Airbnb: Premium Skver Tuzla - City Center' },
     alt: {
       hero: 'Wohnzimmer und Küche des Premium Tuzla Apartment im Zentrum von Tuzla',
       living3: 'Wohnzimmer mit Balkonzugang',

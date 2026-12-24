@@ -27,6 +27,12 @@ export function faqItems(t) {
       ? fill(t.faq.location.aStreet, { street: site.streetAddress, hood: site.neighbourhood })
       : fill(t.faq.location.a, { hood: site.neighbourhood }),
   });
+  if (site.priceToEur) {
+    out.push({
+      q: t.faq.price.q,
+      a: fill(t.faq.price.a, { from: site.priceFromEur, to: site.priceToEur, kmTo: site.priceToKm }),
+    });
+  }
   if (site.checkIn && site.checkOut) {
     out.push({
       q: t.faq.checkin.q,
@@ -88,7 +94,16 @@ function jsonLd(lang, t) {
   if (site.payment?.currencies) lodging.currenciesAccepted = 'EUR, BAM';
   if (site.payment?.cash) lodging.paymentAccepted = 'Cash';
 
-  const graph = [lodging];
+  // Tells Google which site name to show above the result.
+  const website = {
+    '@type': 'WebSite',
+    '@id': abs('/#website'),
+    name: 'Premium Tuzla Apartment',
+    alternateName: ['Premium Tuzla', 'premium.apartlino.com'],
+    url: abs('/'),
+  };
+
+  const graph = [website, lodging];
   const faq = faqItems(t);
   if (faq.length) {
     graph.push({
@@ -199,7 +214,7 @@ ${site.vercelAnalytics ? '  <script defer src="/_vercel/insights/script.js"></sc
       <span class="brand-mark">P</span>
       <span class="brand-text">Premium <em>Tuzla</em></span>
     </a>
-    <nav class="nav-links" aria-label="${esc(t.nav.main)}">
+    <nav class="nav-links" id="nav-links" aria-label="${esc(t.nav.main)}">
       <a href="#about">${esc(t.nav.about)}</a>
       <a href="#rooms">${esc(t.nav.rooms)}</a>
       <a href="#gallery">${esc(t.nav.gallery)}</a>
@@ -210,6 +225,7 @@ ${site.vercelAnalytics ? '  <script defer src="/_vercel/insights/script.js"></sc
     <div class="nav-actions">
       <nav class="lang-switch" aria-label="${esc(t.switchTo)}">${langSwitch(lang)}</nav>
       <a href="#book" class="btn btn-small">${esc(t.nav.book)}</a>
+      <button type="button" class="menu-btn" aria-label="${esc(t.nav.main)}" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
 
@@ -234,7 +250,7 @@ ${site.vercelAnalytics ? '  <script defer src="/_vercel/insights/script.js"></sc
         <span class="price-from">${esc(t.price.from)}</span>
         <span class="price-num">${site.priceFromEur}€</span>
         <span class="price-per">${esc(t.price.per)}</span>
-        <span class="price-note">${esc(t.price.note)}</span>
+        <span class="price-note">${esc(fill(t.price.note, { from: site.priceFromEur, to: site.priceToEur }))}</span>
       </div>
     </section>
 
@@ -464,6 +480,7 @@ ${faq}
   <footer class="footer">
     <div class="brand"><span class="brand-mark">P</span><span class="brand-text">Premium <em>Tuzla</em></span></div>
     <p>${esc(t.footer.text)}</p>
+    <p>${esc(t.footer.alsoAs)}</p>
     <p class="foot-links"><a href="${wa}">${esc(site.phone)}</a> · <a href="${site.airbnb}">Airbnb</a> · <a href="${site.booking}">Booking.com</a></p>
     <p class="foot-langs">${site.languages
       .map((x) => `<a href="${urlFor(x.path)}" hreflang="${x.code}" lang="${x.code}">${esc(

@@ -9,6 +9,23 @@ const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
+// ---------- Mobile menu ----------
+const menuBtn = document.querySelector('.menu-btn');
+const setMenu = (on) => { nav.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', String(on)); };
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+// ---------- WhatsApp button: step aside where the page has its own ----------
+const waFloat = document.querySelector('.wa-float');
+const covering = new Set();
+const waIo = new IntersectionObserver((entries) => {
+  entries.forEach((e) => (e.isIntersecting ? covering.add(e.target) : covering.delete(e.target)));
+  waFloat.classList.toggle('away', covering.size > 0);
+});
+document.querySelectorAll('.hero, .av-wrap, .book-grid').forEach((el) => waIo.observe(el));
+
 // ---------- Reveal on scroll ----------
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -75,10 +92,20 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const parse = (s) => new Date(s + 'T00:00:00');
   const fmt = (s) => { const p = s.split('-'); return p[2] + '.' + p[1] + '.' + p[0] + '.'; };
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  let view = new Date(today.getFullYear(), today.getMonth() + (today.getDate() > 20 ? 1 : 0), 1);
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  let moved = false; // the visitor has paged the calendar
   const busy = new Set();
   let state = 'loading';
   A.min = B.min = iso(today);
+
+  // Every night from a up to (not including) b is free.
+  const nightsFree = (a, b) => {
+    for (let d = parse(a); d < parse(b); d.setDate(d.getDate() + 1)) if (busy.has(iso(d))) return false;
+    return true;
+  };
+  // While picking the departure, a day whose own night is booked can still be
+  // the check-out day, as long as all nights before it are free.
+  const canLeave = (k) => !!A.value && !B.value && k > A.value && nightsFree(A.value, k);
 
   function month(base) {
     const y = base.getFullYear(), m = base.getMonth();
@@ -88,7 +115,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     for (let d = 1; d <= days; d++) {
       const dt = new Date(y, m, d), k = iso(dt);
       let cls = '', dis = '';
-      if (dt < today) { cls = 'past'; dis = ' disabled'; } else if (busy.has(k)) { cls = 'busy'; dis = ' disabled'; }
+      if (dt < today) { cls = 'past'; dis = ' disabled'; } else if (busy.has(k)) { if (canLeave(k)) cls = 'leave'; else { cls = 'busy'; dis = ' disabled'; } }
       if (k === A.value || k === B.value) cls += ' sel'; else if (A.value && B.value && k > A.value && k < B.value) cls += ' mid';
       h += '<button type="button" class="' + cls + '" data-d="' + k + '"' + dis + '>' + d + '</button>';
     }
@@ -104,11 +131,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const b = e.target.closest('button[data-d]');
     if (!b || b.disabled) return;
     const k = b.dataset.d;
-    if (!A.value || B.value || k <= A.value) { A.value = k; B.value = ''; } else B.value = k;
+    if (canLeave(k)) B.value = k; else { A.value = k; B.value = ''; }
     $('av-err').textContent = ''; draw();
   });
-  $('av-prev').addEventListener('click', () => { const p = new Date(view.getFullYear(), view.getMonth() - 1, 1); if (p >= new Date(today.getFullYear(), today.getMonth(), 1)) { view = p; draw(); } });
-  $('av-next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); draw(); });
+  $('av-prev').addEventListener('click', () => { const p = new Date(view.getFullYear(), view.getMonth() - 1, 1); if (p >= new Date(today.getFullYear(), today.getMonth(), 1)) { view = p; moved = true; draw(); } });
+  $('av-next').addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); moved = true; draw(); });
   [A, B].forEach((el) => el.addEventListener('change', () => { $('av-err').textContent = ''; draw(); }));
 
   $('av-form').addEventListener('submit', (e) => {
@@ -116,7 +143,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const a = A.value, b = B.value, err = $('av-err');
     if (!a || !b) { err.textContent = L().errDates; return; }
     if (b <= a) { err.textContent = L().errOrder; return; }
-    for (let d = parse(a); d < parse(b); d.setDate(d.getDate() + 1)) if (busy.has(iso(d))) { err.textContent = L().errBusy; return; }
+    if (!nightsFree(a, b)) { err.textContent = L().errBusy; return; }
     const n = Math.round((parse(b) - parse(a)) / 864e5);
     const text = L().msg.replace('{a}', fmt(a)).replace('{b}', fmt(b)).replace('{n}', L().nights(n)).replace('{g}', G.value);
     window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
@@ -126,10 +153,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   fetch('/api/availability')
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
-      if (j && j.synced) {
-        (j.busy || []).forEach(([s, e]) => { for (let d = parse(s); d < parse(e); d.setDate(d.getDate() + 1)) busy.add(iso(d)); });
-        state = 'synced';
-      } else state = 'unsynced';
+      if (j) (j.busy || []).forEach(([s, e]) => { for (let d = parse(s); d < parse(e); d.setDate(d.getDate() + 1)) busy.add(iso(d)); });
+      // Only claim to be in sync when every feed was actually read.
+      state = j && j.synced && j.loaded === j.feeds ? 'synced' : 'unsynced';
+      // Nothing free left this month: open on the next one.
+      if (!moved) {
+        let free = false;
+        for (let d = new Date(today); d.getMonth() === today.getMonth(); d.setDate(d.getDate() + 1)) if (!busy.has(iso(d))) free = true;
+        if (!free) view = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+      }
       draw();
     })
     .catch(() => { state = 'unsynced'; draw(); });

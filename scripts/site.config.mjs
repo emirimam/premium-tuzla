@@ -56,6 +56,7 @@ export const site = {
   // --- The apartment --------------------------------------------------------
   priceFromEur: 49,
   priceToEur: 61,      // highest season price (120 KM), for JSON-LD priceRange
+  priceToKm: 120,      // the same highest price in KM, for the FAQ
   maxGuests: 6,
   bedrooms: 2,
   // Payment as advertised to guests. Empty string leaves the FAQ entry out.
